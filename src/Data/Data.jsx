@@ -15,12 +15,12 @@ export const experienceCards = [
   {
     id: "exp2",
     title: "Software Developer",
-    label: "Navigate to CobbleStones's Website",
+    label: "Navigate to CobbleStone's Website",
     subTitle: "CobbleStone Software",
     date: "Aug 2021 - May 2024",
     description: [
       "Worked as a full stack developer on Contract Insight, an enterprise SaaS focused on contract management. Individually created and deployed the CobbleStone Add-In for Word, a React JS plugin which allows users to create/edit Contract Insight files into Microsoft Word. Also used C# to integrate OneDrive files into Contract Insight with the usage of MS Graph. ",
-      <strong className="font-medium text-zinc-200">
+      <strong key="award" className="font-medium text-zinc-200">
         Awarded "Developer of the Year 2023"
       </strong>,
       " in December 2023 for my work on the CobbleStone Add-In for Word.",
@@ -38,7 +38,7 @@ export const experienceCards = [
     date: "Aug 2017 - May 2021",
     description: [
       "Attended the University of Scranton from 2017 to May 2021. ",
-      <strong className="font-medium text-white">
+      <strong key="award" className="font-medium text-white">
         Awarded "Excellence in Information Technology 2021"
       </strong>,
       " for obtaining the highest GPA among peers in the same graduating class and major. Member of Upsilon Pi Epsilon, the Computing Honors Society. Member of the swim team from 2017-2020, and broke 5 school records during my tenure.",
@@ -50,21 +50,28 @@ export const experienceCards = [
 ];
 export const projectCards = [
   {
+    id: "tidebound",
+    title: "Tidebound",
+    label: "See the Tidebound page",
+    link: "/tidebound/",
+    subTitle: "Open-Sea Pirate Game",
+    date: "2026 - In Progress",
+    description:
+      "My current project: a first-person pirate game built in Unreal Engine 5, set around an island, a crewable sailing ship, and an ocean whose waves the ship physically rides. Gameplay systems such as sailing, buoyancy, combat, and fishing are written in C++, with custom HLSL shaders simulating the ocean on the GPU. Python and Blender tooling generates much of the world and its art. Began as a Unity prototype before moving to Unreal.",
+    stack: ["Unreal Engine 5", "C++", "HLSL", "Python", "Blender", "Perforce"],
+    type: "proj",
+  },
+  {
     id: "proj1",
     title: "afterglow-ui",
     label: "Navigate to GitHub",
     subTitle: "Component Library",
-    date: "Jan 2025 - In Progress",
+    date: "Jan 2025 - Paused",
     description:
-      "Numerous components experimenting with CSS keyframes and properties to generate smooth and unique animations. Highly customizable, allowing users to create inset/outset rotational glows and borders. Uses storybook to help with both testing and documentation. Will be available on NPM following completion.",
+      "Numerous components experimenting with CSS keyframes and properties to generate smooth and unique animations. Highly customizable, allowing users to create inset/outset rotational glows and borders. Uses storybook to help with both testing and documentation.",
     link: "https://github.com/Matt-Mills98/afterglow-ui",
     stack: ["React", "TypeScript", "Storybook"],
     type: "proj",
-    functionality: "The purpose of this ",
-    thoughts:
-      "Currently in development, thoughts will be filled out following completion",
-    improvements:
-      "Currently in development, improvements will be filled out following completion",
   },
   {
     id: "proj2",
@@ -73,7 +80,7 @@ export const projectCards = [
     subTitle: "Spotify Analytics and Advanced Song Search",
     date: "Oct 2023 - Apr 2024",
     description:
-      "Web Application which consumes Spotify Web APIs and Playback APIs. Allows the user to create customized searches for similar songs based on numerous parameters, including popularity, tempo, duration, acousticness, valence, etc. Gives users the ability to see their recent top songs and artists, split by weekly, monthly, or yearly. Awaiting Spotify approval for general usage.",
+      "Web Application which consumes Spotify Web APIs and Playback APIs. Allows the user to create customized searches for similar songs based on numerous parameters, including popularity, tempo, duration, acousticness, valence, etc. Gives users the ability to see their recent top songs and artists, split by weekly, monthly, or yearly.",
     link: "https://echoes.fyi/",
     stack: ["React", "JavaScript", "Material UI", "ChartJS", "Photoshop"],
     type: "proj",
@@ -81,11 +88,11 @@ export const projectCards = [
   {
     id: "proj3",
     title: "M-Mills.com",
-    label: "Navigate to Echoes M-Mills.com",
+    label: "Navigate to M-Mills.com",
     subTitle: "Portfolio Web Site",
     date: "Nov 2022 - In Progress",
     description:
-      "Portfolio page consistently being updated with new iterations as I experiment with different technologies. Currently on the 4th version of this website, which uses Tailwind for styling, ThreeJS for 3D renders, and GSAP for smooth animations. Previous iterations can be found on GitHub. As I am constantly learning new technologies and improved coding fundamentals, this site consistently changes.",
+      "Portfolio page consistently being updated with new iterations as I experiment with different technologies. The current version uses Tailwind for styling, ThreeJS for 3D renders, and GSAP for smooth animations. Previous iterations can be found on GitHub. As I am constantly learning new technologies and improved coding fundamentals, this site consistently changes.",
     link: "https://m-mills.com/",
     stack: ["React", "JavaScript", "Tailwind", "ThreeJS", "GSAP"],
     type: "proj",

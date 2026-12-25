@@ -1,12 +1,23 @@
-# React + Vite
+# m-mills.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio site, built with React, Vite, Tailwind CSS, Three.js (React Three Fiber) and GSAP.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```sh
+npm install
+npm run dev      # start the dev server
+npm run lint     # run ESLint
+npm run build    # build to dist/
+npm run preview  # serve the build locally
+```
 
-## Expanding the ESLint configuration
+## Where things are
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/Data/Data.jsx`: experience, projects and contact links
+- `src/BodyPanel.jsx`: bio and section navigation
+- `tidebound/index.html`, `src/Tidebound/`: the Tidebound page (`/tidebound/`)
+- `src/Data/tidebound.js`, `public/tidebound/`: its text and pictures, copied from the game by hand
+- `src/MmillsModel.jsx`: 3D logo on the landing screen
+- `src/assets/`: resume PDF
+- `public/og-image.jpg`: image shown when the site is shared

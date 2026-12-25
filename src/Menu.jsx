@@ -1,17 +1,13 @@
 import React from "react";
 import "./index.css";
 import gsap from "gsap";
-import MotionPathPlugin from "gsap/MotionPathPlugin";
 import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { menuOptions } from "./Data/Data";
-function Menu(props) {
-  const { color } = props;
-
-  gsap.registerPlugin(MotionPathPlugin);
+function Menu() {
+  const [open, setOpen] = useState(false);
   const logoMotion = useRef();
 
-  // Assuming you have a circle path defined as #circlePath
   const { contextSafe } = useGSAP(() => {
     logoMotion.current = gsap
       .timeline()
@@ -105,33 +101,26 @@ function Menu(props) {
     this.anim.reversed(!this.anim.reversed());
   }
 
-  const logoMotionPlay = contextSafe(() => {
-    return logoMotion.current.play();
-  });
-  const logoMotionReversed = contextSafe(() => {
-    return logoMotion.current.reversed();
-  });
-  const logoMotionReverse = contextSafe(() => {
-    return logoMotion.current.reverse();
+  const toggleMenu = contextSafe(() => {
+    const opening = logoMotion.current.reversed();
+    logoMotion.current.reversed(!opening);
+    setOpen(opening);
   });
 
   return (
     <div
-      className="gsapContainer absolute top-6 left-6 rounded-xl flex flex-col z-20 cursor-pointer"
-      title="Menu"
-      aria-label="Menu"
+      className="gsapContainer absolute top-6 left-6 rounded-xl flex flex-col z-20"
     >
-      <div
-        onClick={() => {
-          if (logoMotionReversed()) {
-            logoMotionPlay();
-          } else {
-            logoMotionReverse();
-          }
-        }}
-        className={`transition  h-8 w-8`}
+      <button
+        type="button"
+        onClick={toggleMenu}
+        title="Menu"
+        aria-label="Menu"
+        aria-expanded={open}
+        aria-controls="menuDropdown"
+        className="transition h-8 w-8 cursor-pointer"
       >
-        <a className="flex justify-center items-center font-medium block h-full w-full rounded p-0 cursor-pointer">
+        <span className="flex justify-center items-center h-full w-full">
           <svg
             viewBox="0 0 603 504"
             xmlns="http://www.w3.org/2000/svg"
@@ -143,7 +132,7 @@ function Menu(props) {
               d="M174.25 297.706C174.25 297.706 93.0894 38.0463 46.8677 1.70922C0.645985 -34.6279 -16.4596 520.649 18.8435 503.616C54.1466 486.583 69.0687 170.904 69.0687 170.904C69.0687 170.904 165.151 484.69 190.992 424.885C216.832 365.081 237.214 222.76 237.214 222.76C237.214 222.76 344.215 424.885 355.497 386.277C366.78 347.669 388.981 207.241 388.981 207.241C388.981 207.241 464.682 363.188 473.781 334.421C482.88 305.654 490.523 222.76 490.523 222.76C490.523 222.76 488.703 220.868 575.687 251.527C662.672 282.186 516.364 161.063 490.523 142.137C464.682 123.212 449.76 251.527 449.76 251.527C449.76 251.527 399.9 142.137 375.879 99.7438C351.858 57.3505 335.116 297.706 335.116 297.706C335.116 297.706 239.033 80.4397 224.111 55.4579C209.189 30.4761 174.25 297.706 174.25 297.706Z"
             />
           </svg>
-          <div className="absolute">
+          <span className="absolute">
             <svg
               viewBox="0 0 603 504"
               xmlns="http://www.w3.org/2000/svg"
@@ -163,28 +152,26 @@ function Menu(props) {
                 strokeWidth="50"
               />
             </svg>
-          </div>
-        </a>
-      </div>
+          </span>
+        </span>
+      </button>
       <div
-        id="colorDropdown"
+        id="menuDropdown"
         className="rotationCircle absolute top-7 left-6 rotate-340"
       >
         {menuOptions?.map((option) => (
           <div
             key={`select-${option.id}`}
-            aria-label={option.label}
-            title={option.label}
-            onClick={() => {
-              if (logoMotionReversed()) {
-                logoMotionPlay();
-              } else {
-                logoMotionReverse();
-              }
-            }}
+            onClick={toggleMenu}
             className={`circleItems w-8 h-8 absolute cursor-pointer`}
           >
-            <a href={option.link}>{option.child} </a>
+            <a
+              href={option.link}
+              aria-label={option.label}
+              title={option.label}
+            >
+              {option.child}
+            </a>
           </div>
         ))}
       </div>

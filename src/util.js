@@ -14,3 +14,6 @@ export function getScrollPosition(animation, progress) {
     }
     return st.start + (st.end - st.start) * p;
   }
+
+export const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;

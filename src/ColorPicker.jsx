@@ -1,17 +1,15 @@
 import React from "react";
 import "./index.css";
 import gsap from "gsap";
-import MotionPathPlugin from "gsap/MotionPathPlugin";
 import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 function ColorPicker(props) {
   const { accentColors, setColor } = props;
 
-  gsap.registerPlugin(MotionPathPlugin);
+  const [open, setOpen] = useState(false);
   const logoMotion = useRef();
 
-  // Assuming you have a circle path defined as #circlePath
   const { contextSafe } = useGSAP(() => {
     logoMotion.current = gsap
       .timeline()
@@ -77,36 +75,24 @@ function ColorPicker(props) {
   function toggleGrow() {
     this.anim.reversed(!this.anim.reversed());
   }
-  const logoMotionIsActive = contextSafe(() => {
-    return logoMotion.current.isActive();
-  });
-  const logoMotionRemovePause = contextSafe(() => {
-    return logoMotion.current.removePause(0.4);
-  });
-  const logoMotionPlay = contextSafe(() => {
-    return logoMotion.current.play();
-  });
-  const logoMotionReversed = contextSafe(() => {
-    return !logoMotion.current.reversed();
-  });
-  const logoMotionReverse = contextSafe(() => {
-    return !logoMotion.current.reverse();
-  });
-  const logoMotionPaused = contextSafe(() => {
-    return logoMotion.current.paused();
+  const togglePicker = contextSafe(() => {
+    const opening = logoMotion.current.reversed();
+    logoMotion.current.reversed(!opening);
+    setOpen(opening);
   });
 
   return (
-    <div className="gsapContainer absolute top-7 right-6 rounded-xl flex flex-col z-20" title="Change Accent Color" aria-label="Change the accent color of the website">
-      <div
-        onClick={() => {
-          logoMotionPaused() || !logoMotionReversed()
-            ? logoMotionPlay()
-            : logoMotionReverse();
-        }}
-        className={`transition  cursor-pointer  h-8 w-8`}
+    <div className="gsapContainer absolute top-7 right-6 rounded-xl flex flex-col z-20">
+      <button
+        type="button"
+        onClick={togglePicker}
+        title="Change Accent Color"
+        aria-label="Change the accent color of the website"
+        aria-expanded={open}
+        aria-controls="colorDropdown"
+        className="transition cursor-pointer h-8 w-8"
       >
-        <a className="flex justify-center items-center font-medium block h-full w-full rounded p-0 cursor-pointer">
+        <span className="flex justify-center items-center h-full w-full">
           <svg
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
@@ -118,7 +104,7 @@ function ColorPicker(props) {
               d="M20.71 5.63l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-3.12 3.12-1.93-1.91-1.41 1.41 1.42 1.42L3 16.25V21h4.75l8.92-8.92 1.42 1.42 1.41-1.41-1.92-1.92 3.12-3.12c.4-.4.4-1.03.01-1.42zM6.92 19L5 17.08l8.06-8.06 1.92 1.92L6.92 19z"
             />
           </svg>
-          <div className="absolute">
+          <span className="absolute">
             <svg
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
@@ -132,27 +118,26 @@ function ColorPicker(props) {
                 stroke="#FFF"
               />
             </svg>
-          </div>
-        </a>
-      </div>
+          </span>
+        </span>
+      </button>
       <div
         id="colorDropdown"
         className="rotationCircle absolute top-7 right-6 rotate-60"
       >
-        {accentColors?.map((color) => (
-          <div
-            key={`select-${color}`}
+        {accentColors?.map(({ name, value }) => (
+          <button
+            type="button"
+            key={`select-${value}`}
+            title={name}
+            aria-label={`${name} accent color`}
             onClick={() => {
-              setColor(color);
-              if (logoMotionPaused() || !logoMotionReversed()) {
-                logoMotionPlay();
-              } else {
-                logoMotionReverse();
-              }
+              setColor(value);
+              togglePicker();
             }}
-            className={`circleColors w-6 h-6 absolute rounded cursor-pointer`}
-            style={{ backgroundColor: color }}
-          ></div>
+            className="circleColors w-6 h-6 absolute rounded cursor-pointer"
+            style={{ backgroundColor: value }}
+          ></button>
         ))}
       </div>
     </div>
