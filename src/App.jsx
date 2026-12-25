@@ -5,13 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ScrollToPlugin from "gsap/ScrollToPlugin";
 import { useGSAP } from "@gsap/react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import MorphSVGPlugin from "gsap/MorphSVGPlugin";
 import SplitText from "gsap/SplitText";
 import ScrambleTextPlugin from "gsap/ScrambleTextPlugin";
-import Draggable from "gsap/Draggable";
-import InertiaPlugin from "gsap/InertiaPlugin";
-import Observer from "gsap/Observer";
 
 gsap.registerPlugin(
   ScrollTrigger,
@@ -20,29 +17,26 @@ gsap.registerPlugin(
   ScrambleTextPlugin,
   SplitText,
   useGSAP,
-  Draggable,
-  InertiaPlugin,
-  Observer,
 );
 
 export default function App() {
   const accentColors = [
-    "#EF4444",
-    "#F97316",
-    "#F59E0B",
-    "#EAB308",
-    "#84CC16",
-    "#22C55E",
-    "#10B981",
-    "#14B8A6",
-    "#06B6D4",
-    "#0EA5E9",
-    "#6366F1",
-    "#A855F7",
-    "#EC4899",
-    "#F43F5E",
-    "#94A3B8",
-    "#CCCCAA",
+    { name: "Red", value: "#EF4444" },
+    { name: "Orange", value: "#F97316" },
+    { name: "Amber", value: "#F59E0B" },
+    { name: "Yellow", value: "#EAB308" },
+    { name: "Lime", value: "#84CC16" },
+    { name: "Green", value: "#22C55E" },
+    { name: "Emerald", value: "#10B981" },
+    { name: "Teal", value: "#14B8A6" },
+    { name: "Cyan", value: "#06B6D4" },
+    { name: "Sky", value: "#0EA5E9" },
+    { name: "Indigo", value: "#6366F1" },
+    { name: "Purple", value: "#A855F7" },
+    { name: "Pink", value: "#EC4899" },
+    { name: "Rose", value: "#F43F5E" },
+    { name: "Slate", value: "#94A3B8" },
+    { name: "Sand", value: "#CCCCAA" },
   ];
 
   const [color, setColor] = useState(
@@ -52,11 +46,6 @@ export default function App() {
   const setAccentColor = (color) => {
     localStorage.setItem("accentColor", color);
     setColor(color);
-  };
-
-  const scrollToDiv = (id) => {
-    const element = document.getElementById(id);
-    element.scrollIntoView({ behavior: "smooth" });
   };
 
   return (

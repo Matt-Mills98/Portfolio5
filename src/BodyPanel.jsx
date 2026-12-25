@@ -1,20 +1,21 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import "./index.css";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import MotionPathPlugin from "gsap/MotionPathPlugin";
 import DrawSVGPlugin from "gsap/DrawSVGPlugin";
 import ExpCard from "./Components/ExpCard";
 import resume from "./assets/MMills_Resume_2025.pdf";
 import { projectCards, experienceCards } from "./Data/Data";
+import { prefersReducedMotion } from "./util";
 
 function BodyPanel({ color }) {
-  gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
+  gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
 
   const about = useRef();
   const exp = useRef();
   const proj = useRef();
+  const glow = useRef();
   const { contextSafe } = useGSAP(
     () => {
       gsap.timeline({
@@ -50,7 +51,17 @@ function BodyPanel({ color }) {
           speed: 0.5,
         },
       });
-      const tl = gsap
+      // The nav timeline is 33 units long and spans the whole content. Start each
+      // highlight a little before its section reaches the top.
+      const content = document.getElementById("content").getBoundingClientRect();
+      const startOf = (id) => {
+        const { top } = document.getElementById(id).getBoundingClientRect();
+        return Math.max(1, (33 * (top - content.top)) / content.height - 3);
+      };
+      const expStart = startOf(experienceCards[0].id);
+      const projStart = startOf(projectCards[0].id);
+
+      gsap
         .timeline({
           scrollTrigger: {
             trigger: ".content",
@@ -71,37 +82,37 @@ function BodyPanel({ color }) {
           { color: color, duration: .3 },
           0
         )
-        .to("#navLine1", { scaleX: 1, width: "2.5rem", duration: 2 }, 4)
-        .to("#aboutHeader", { color: "#71717a" }, 4)
+        .to("#navLine1", { scaleX: 1, width: "2.5rem", duration: 2 }, expStart)
+        .to("#aboutHeader", { color: "#71717a" }, expStart)
 
-        .to("#navLine2", { scaleX: 2, width: "4.5rem", duration: 2 }, 4)
+        .to("#navLine2", { scaleX: 2, width: "4.5rem", duration: 2 }, expStart)
         .fromTo(
           "#expHeader",
           { color: "#71717a" },
           { color: color, duration: 2 },
-          4
+          expStart
         )
-        .to("#navLine2", { scaleX: 1, width: "2.5rem", duration: 2 }, 16)
-        .to("#expHeader", { color: "#71717a", duration: 2 }, 16)
+        .to("#navLine2", { scaleX: 1, width: "2.5rem", duration: 2 }, projStart)
+        .to("#expHeader", { color: "#71717a", duration: 2 }, projStart)
 
-        .to("#navLine3", { scaleX: 2, width: "4.5rem", duration: 2 }, 16)
-        .fromTo("#projHeader", { color: "#71717a" }, { color: color }, 16)
+        .to("#navLine3", { scaleX: 2, width: "4.5rem", duration: 2 }, projStart)
+        .fromTo("#projHeader", { color: "#71717a" }, { color: color }, projStart)
 
         .to("#navLine3", { scaleX: 1, width: "2.5rem", duration: 2 }, 31)
         .to("#projHeader", { color:  "#71717a" }, 31);
-      console.log(tl.duration());
     },
     { dependencies: [color], revertOnUpdate: true }
   );
   const navigate = contextSafe((pos) => {
     gsap.to(window, {
-      duration: 0.5,
+      duration: prefersReducedMotion() ? 0 : 0.5,
       scrollTo: { y: pos, offsetY: 50 },
       ease: "power2.inOut",
       autoKill: true,
     });
   }, []);
   const hover = (pos) => {
+    if (prefersReducedMotion()) return;
     if (pos === "about") {
       about.current.play();
     } else if (pos === "exp") {
@@ -119,21 +130,10 @@ function BodyPanel({ color }) {
       proj.current.reverse();
     }
   };
-  const useMousePosition = () => {
-    const [mousePosition, setMousePosition] = useState({ x: null, y: null });
-    const updateMousePosition = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-
-    useEffect(() => {
-      document
-        .getElementsByClassName("content")[0]
-        .addEventListener("mousemove", updateMousePosition);
-
-      return () => window.removeEventListener("mousemove", updateMousePosition);
-    }, []);
-
-    return mousePosition;
+  // Written straight to CSS variables so mouse moves don't re-render the panel.
+  const moveGlow = (e) => {
+    glow.current.style.setProperty("--glow-x", `${e.clientX}px`);
+    glow.current.style.setProperty("--glow-y", `${e.clientY}px`);
   };
   return (
     <div
@@ -141,16 +141,16 @@ function BodyPanel({ color }) {
       className="w-full h-full overflow-hidden bg-zinc-900 flex justify-center max-w-screen"
     >
       <div
+        ref={glow}
         className="cursor-glow pointer-events-none z-30 transition duration-300  fixed inset-0 flex justify-center sm:px-8 lg:visible md:collapse"
         style={{
-          background: `radial-gradient(1500px at ${useMousePosition().x}px ${
-            useMousePosition().y
-          }px, ${color}10, transparent 65%)`,
+          background: `radial-gradient(1500px at var(--glow-x, -9999px) var(--glow-y, -9999px), ${color}10, transparent 65%)`,
         }}
       ></div>
       <div className="max-w-[1200px] overflow-hidden">
         <div
           id="content"
+          onMouseMove={moveGlow}
           className="content w-full h-full flex align-center text-left py-20"
         >
           <div className="leftMenu xl:w-1/3 lg:w-1/3 w-0 h-full lg:mx-4 xl:mx-0 lg:visible collapse overflow-hidden">
@@ -197,7 +197,7 @@ function BodyPanel({ color }) {
                 id="expHeader"
                 className="expHeader text-zinc-500 font-[Inter] font-light font-sans text-lg text-left cursor-pointer flex flex-nowrap"
                 onClick={() => {
-                  navigate("#navigate-exp1");
+                  navigate(`#${experienceCards[0].id}`);
                 }}
                 onMouseEnter={() => {
                   hover("exp");
@@ -229,7 +229,7 @@ function BodyPanel({ color }) {
                 id="projHeader"
                 className="text-zinc-500 font-[Inter] font-light font-sans text-lg text-left cursor-pointer flex flex-nowrap"
                 onClick={() => {
-                  navigate("#navigate-proj1");
+                  navigate(`#${projectCards[0].id}`);
                 }}
                 onMouseEnter={() => {
                   hover("proj");
@@ -264,7 +264,7 @@ function BodyPanel({ color }) {
             <div className="w-full bg-zinc-900 xl:px-20 lg:px-12 md:px-6 sm:px-2 xs:px-2">
               <div className="py-10 px-4">
                 <p className="text-zinc-400 font-[Inter] font-light font-sans  text-sm sm:text-sm md:text-base lg:text-base xl:text-base tracking-wide">
-                  I'm a software engineer with roughly 4 years of experience. I
+                  I'm a software engineer with over 5 years of experience. I
                   primarily enjoy frontend development as this allows me to
                   express my creativity and artistic capabilities. That being
                   said, I have experience in writing APIs as well as writing
@@ -296,7 +296,7 @@ function BodyPanel({ color }) {
               </div>
               <div className="w-full h-full py-10 overflow-hidden">
                 {experienceCards.map((card) => (
-                  <ExpCard color={color} card={card}></ExpCard>
+                  <ExpCard key={card.id} color={color} card={card}></ExpCard>
                 ))}
               </div>
               <div className="w-full flex justify-end overflow-hidden">
@@ -310,7 +310,7 @@ function BodyPanel({ color }) {
               </div>
               <div className="w-full h-full py-10 overflow-hidden">
                 {projectCards.map((card) => (
-                  <ExpCard color={color} card={card}></ExpCard>
+                  <ExpCard key={card.id} color={color} card={card}></ExpCard>
                 ))}
               </div>
               <div className="w-full flex justify-end overflow-hidden">
